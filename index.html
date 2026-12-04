@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">Q</span><div><strong>QUANT TERMINAL</strong><small>PERSONAL MARKET WORKSTATION</small></div></div>
+    <div class="status"><span class="dot"></span> DEMO DATA</div>
+  </header>
+
+  <main class="layout">
+    <section class="main-panel">
+      <div class="toolbar">
+        <div>
+          <div class="eyebrow">MARKET WATCH</div>
+          <h1 id="symbol-title">XAUUSD <span>· Gold / US Dollar</span></h1>
+        </div>
+        <div class="price-block"><strong id="last-price">2,650.00</strong><span id="change-value">+0.00 (+0.00%)</span></div>
+      </div>
+
+      <nav class="symbol-row" aria-label="Markets">
+        <button class="symbol active" data-symbol="XAUUSD">XAUUSD</button>
+        <button class="symbol" data-symbol="GOLDPETAL">GOLD PETAL</button>
+        <button class="symbol" data-symbol="MCXGOLD">MCX GOLD</button>
+        <button class="symbol" data-symbol="NIFTY">NIFTY 50</button>
+      </nav>
+
+      <div class="chart-controls">
+        <div class="timeframes">
+          <button data-tf="1m">1m</button><button class="selected" data-tf="5m">5m</button>
+          <button data-tf="15m">15m</button><button data-tf="1h">1H</button><button data-tf="1D">1D</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="ema-toggle" checked /> EMA 20</label>
+      </div>
+
+      <div id="chart"></div>
+      <div class="legend"><span class="candle-key"></span> Candles <span class="ema-key"></span> EMA 20 <span class="volume-key"></span> Volume</div>
+      <div class="notice">DEMO MODE — Prices are simulated and must not be used for trading decisions.</div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="card">
+        <div class="card-heading"><h2>Market snapshot</h2><span class="pill">SIMULATED</span></div>
+        <div class="metric"><span>Last price</span><strong id="metric-price">2,650.00</strong></div>
+        <div class="metric"><span>Session high</span><strong id="session-high">—</strong></div>
+        <div class="metric"><span>Session low</span><strong id="session-low">—</strong></div>
+        <div class="metric"><span>EMA 20</span><strong id="ema-value">—</strong></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading"><h2>Watchlist</h2><span class="pill">4 SYMBOLS</span></div>
+        <div class="watch-item"><span>XAUUSD</span><strong id="watch-xau">—</strong></div>
+        <div class="watch-item"><span>GOLD PETAL</span><strong id="watch-petal">—</strong></div>
+        <div class="watch-item"><span>MCX GOLD</span><strong id="watch-mcx">—</strong></div>
+        <div class="watch-item"><span>NIFTY 50</span><strong id="watch-nifty">—</strong></div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading"><h2>Indicator status</h2></div>
+        <div class="metric"><span>EMA engine</span><strong class="good">RUNNING</strong></div>
+        <div class="metric"><span>Market feed</span><strong class="warning">NOT CONNECTED</strong></div>
+        <div class="metric"><span>Order flow</span><strong class="muted">NOT BUILT</strong></div>
+      </section>
+    </aside>
+  </main>
+  <footer>Quant Terminal · Version 0.1.0 · Personal development project</footer>
+  <script src="app.js"></script>
+</body>
+</html>

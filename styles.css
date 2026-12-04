@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg:#090e17; --panel:#111a28; --line:#223047; --muted:#8b9bb2; --text:#e8eef8; --green:#28c795; --red:#f16b76; --blue:#64a7ff; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif; }
+.topbar { height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; border-bottom:1px solid var(--line); background:#0d1420; }
+.brand { display:flex; align-items:center; gap:11px; letter-spacing:.08em; }
+.brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#1d3d67; color:#9cc8ff; font-weight:800; font-size:19px; }
+.brand strong { display:block; font-size:13px; }
+.brand small { display:block; color:var(--muted); font-size:9px; margin-top:3px; }
+.status,.pill { color:#ffc86b; font-size:10px; letter-spacing:.08em; border:1px solid #57452a; padding:6px 9px; border-radius:20px; }
+.dot { display:inline-block; width:7px; height:7px; background:#e8a844; border-radius:50%; margin-right:5px; }
+.layout { max-width:1500px; margin:0 auto; padding:18px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; }
+.main-panel,.card { background:var(--panel); border:1px solid var(--line); border-radius:13px; }
+.main-panel { padding:17px; min-width:0; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.eyebrow { color:var(--muted); font-size:10px; letter-spacing:.13em; }
+h1 { font-size:21px; margin:6px 0 0; }
+h1 span { color:var(--muted); font-size:12px; font-weight:400; }
+.price-block { text-align:right; }
+.price-block strong { display:block; font-size:23px; font-variant-numeric:tabular-nums; }
+.price-block span { color:var(--green); font-size:12px; }
+.symbol-row { display:flex; gap:7px; overflow:auto; padding:17px 0 12px; }
+button { font:inherit; cursor:pointer; }
+.symbol,.timeframes button { color:#aab8cc; background:#172235; border:1px solid #283952; border-radius:7px; padding:8px 11px; white-space:nowrap; }
+.symbol.active,.timeframes button.selected { color:#d9eaff; background:#1c3b61; border-color:#396da7; }
+.chart-controls { display:flex; justify-content:space-between; align-items:center; padding:5px 0 10px; }
+.timeframes { display:flex; gap:5px; }
+.timeframes button { padding:6px 10px; font-size:12px; }
+.toggle { color:#b7c5d8; font-size:12px; display:flex; align-items:center; gap:6px; }
+#chart { height:440px; width:100%; }
+.legend { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:10px; padding-top:8px; }
+.candle-key,.ema-key,.volume-key { width:9px; height:9px; display:inline-block; border-radius:2px; margin-left:9px; }
+.candle-key { background:var(--green); }.ema-key { background:var(--blue); }.volume-key { background:#7289a8; }
+.notice { margin-top:13px; padding:10px; background:#2a2114; border:1px solid #58442a; border-radius:8px; color:#e9c58b; font-size:11px; }
+.side-panel { display:flex; flex-direction:column; gap:13px; }
+.card { padding:15px; }
+.card-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
+h2 { margin:0; font-size:13px; }
+.pill { font-size:9px; padding:4px 7px; }
+.metric,.watch-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid #202d40; color:var(--muted); font-size:12px; gap:8px; }
+.metric strong,.watch-item strong { color:var(--text); font-variant-numeric:tabular-nums; font-size:12px; text-align:right; }
+.good { color:var(--green)!important; }.warning { color:#ffc86b!important; }.muted { color:var(--muted)!important; }
+footer { text-align:center; padding:15px; color:#65758d; font-size:10px; }
+@media(max-width:850px) { .layout { grid-template-columns:1fr; padding:10px; } .side-panel { display:grid; grid-template-columns:1fr 1fr; } .side-panel .card:last-child { grid-column:1/-1; } #chart { height:390px; } }
+@media(max-width:520px) { .topbar { padding:0 12px; } .brand strong { font-size:11px; } .layout { padding:8px; } .main-panel { padding:12px 9px; } h1 { font-size:18px; } h1 span { display:block; margin-top:3px; } .price-block strong { font-size:18px; } .side-panel { display:flex; } #chart { height:340px; } .timeframes button { padding:6px 8px; } }
